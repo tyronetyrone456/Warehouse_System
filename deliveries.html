@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Deliveries</title>
+<link rel="icon" href="assets/ware.png" type="image/x-icon">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+<style>
+body{min-height:100vh;display:flex;}
+#sidebar{min-width:220px;max-width:220px;background:#0d6efd;color:white;min-height:100vh;}
+#sidebar a{color:white;text-decoration:none;}
+#sidebar a:hover{text-decoration:underline;}
+#main-content{flex:1;padding:20px;background-color:#f8f9fa;}
+.sidebar-header{padding:20px;font-size:1.3rem;font-weight:bold;text-align:center;}
+.nav-link.active{background: rgba(255,255,255,0.2); border-radius:4px;}
+</style>
+</head>
+<body>
+<div id="sidebar" class="d-flex flex-column">
+<div class="sidebar-header">Warehouse</div>
+<ul class="nav flex-column px-2">
+<li class="nav-item"><a href="index.html" class="nav-link">Dashboard</a></li>
+<li class="nav-item"><a href="products.html" class="nav-link">Products</a></li>
+<li class="nav-item"><a href="customers.html" class="nav-link">Customers</a></li>
+<li class="nav-item"><a href="suppliers.html" class="nav-link">Suppliers</a></li>
+<li class="nav-item"><a href="inventory.html" class="nav-link">Inventory</a></li>
+<li class="nav-item"><a href="orders.html" class="nav-link">Orders</a></li>
+<li class="nav-item"><a href="order_details.html" class="nav-link">Order Details</a></li>
+<li class="nav-item"><a href="sales.html" class="nav-link">Sales</a></li>
+<li class="nav-item"><a href="payments.html" class="nav-link">Payments</a></li>
+<li class="nav-item"><a href="deliveries.html" class="nav-link active">Deliveries</a></li>
+<li class="nav-item"><a href="employees.html" class="nav-link">Employees</a></li>
+<li class="nav-item"><a href="couriers.html" class="nav-link">Couriers</a></li>
+</ul>
+</div>
+
+<div id="main-content">
+<h3>Deliveries</h3>
+<p class="text-muted">Manage deliveries</p>
+<button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#deliveryModal">+ Add Delivery</button>
+
+<table class="table table-bordered table-striped" id="deliveryTable">
+<thead class="table-dark">
+<tr><th>Order ID</th><th>Courier</th><th>Date</th><th>Status</th><th width="180">Actions</th></tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+
+<div class="modal fade" id="deliveryModal">
+<div class="modal-dialog"><div class="modal-content">
+<div class="modal-header"><h5 class="modal-title">Delivery Form</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+<div class="modal-body">
+<input type="hidden" id="recordIndex">
+<label>Order ID</label><input id="dorder" class="form-control mb-2">
+<label>Courier</label><input id="dcourier" class="form-control mb-2">
+<label>Date</label><input type="date" id="ddate" class="form-control mb-2">
+<label>Status</label><input id="dstatus" class="form-control mb-2">
+</div>
+<div class="modal-footer"><button class="btn btn-success" onclick="saveDelivery()">Save</button></div>
+</div></div></div>
+
+<script src="js/crud.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const key="deliveries"; loadDeliveries();
+function loadDeliveries(){const data=loadData(key); const tbody=document.querySelector("#deliveryTable tbody"); tbody.innerHTML=""; data.forEach((d,i)=>{tbody.innerHTML+=`<tr><td>${d.order_id}</td><td>${d.courier}</td><td>${d.date}</td><td>${d.status}</td><td><button class="btn btn-warning btn-sm" onclick="editDelivery(${i})">Edit</button><button class="btn btn-danger btn-sm" onclick="deleteDelivery(${i})">Delete</button></td></tr>`});}
+function saveDelivery(){const index=document.getElementById("recordIndex").value; const d={order_id:document.getElementById("dorder").value,courier:document.getElementById("dcourier").value,date:document.getElementById("ddate").value,status:document.getElementById("dstatus").value}; if(index==="") addRecord(key,d); else updateRecord(key,index,d); loadDeliveries(); bootstrap.Modal.getInstance(document.getElementById("deliveryModal")).hide();}
+function editDelivery(i){const d=loadData(key)[i]; document.getElementById("recordIndex").value=i; document.getElementById("dorder").value=d.order_id; document.getElementById("dcourier").value=d.courier; document.getElementById("ddate").value=d.date; document.getElementById("dstatus").value=d.status; new bootstrap.Modal(document.getElementById("deliveryModal")).show();}
+function deleteDelivery(i){deleteRecord(key,i); loadDeliveries();}
+</script>
+</body>
+</html>
